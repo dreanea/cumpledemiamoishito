@@ -1,0 +1,885 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --night: #09152e;
+  --night2: #12274a;
+  --blue: #315d91;
+  --sky: #83c5e8;
+  --ice: #dceeff;
+  --gold: #f4d58b;
+  --paper: #fffaf0;
+  --ink: #263b57;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: 'Nunito', sans-serif;
+  color: var(--ice);
+  background: var(--night);
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, #274775 0%, transparent 48%),
+    radial-gradient(ellipse at 5% 90%, #1b355a 0%, transparent 40%),
+    linear-gradient(160deg, #101f3e, #071226 75%);
+}
+
+/* CIELO */
+
+.stars-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.background-star {
+  position: absolute;
+  color: #e5d49e;
+  animation: starTwinkle 3s infinite ease-in-out;
+  text-shadow: 0 0 12px #b5dcff;
+}
+
+.moon {
+  position: fixed;
+  right: 9%;
+  top: 95px;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: #f5e6bd;
+  box-shadow: 0 0 30px #e9d8a455, 0 0 90px #e9d8a422;
+  z-index: 0;
+}
+
+.moon:after {
+  content: "";
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #12274a;
+  left: -25px;
+  top: -12px;
+}
+
+/* CABECERA */
+
+.topbar {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(18px, 6vw, 80px);
+  position: relative;
+  z-index: 3;
+  border-bottom: 1px solid #ffffff10;
+}
+
+.logo {
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 900;
+  color: #d9eaff;
+}
+
+.music-btn {
+  border: 1px solid #9cc9e8;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  color: white;
+  background: #294a76;
+  font-size: 19px;
+  box-shadow: 0 0 16px #75b9e333;
+  cursor: pointer;
+}
+
+.music-btn.active {
+  background: #82bfe3;
+  color: #102444;
+  animation: musicPulse 1s infinite;
+}
+
+/* PÁGINAS */
+
+main {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 110px);
+  display: grid;
+  place-items: center;
+  padding: 25px 15px 45px;
+}
+
+.page {
+  display: none;
+  width: min(760px, 100%);
+  animation: pageAppear .65s ease both;
+}
+
+.page.active {
+  display: block;
+}
+
+.panel {
+  position: relative;
+  background: linear-gradient(145deg, #1a3459ed, #102340f5);
+  border: 1px solid #9dc9e84d;
+  border-radius: 28px;
+  padding: clamp(23px, 5vw, 44px);
+  text-align: center;
+  box-shadow:
+    0 0 35px #69b6e315,
+    inset 0 0 30px #ffffff08,
+    0 18px 55px #00000045;
+  overflow: hidden;
+}
+
+.panel:before {
+  content: "✧";
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 24px;
+  color: var(--gold);
+  opacity: .7;
+}
+
+h1 {
+  color: #edf6ff;
+  font-size: clamp(27px, 5vw, 40px);
+  line-height: 1.15;
+  margin: 12px 0;
+  font-weight: 900;
+}
+
+h2 {
+  color: #315d91;
+  margin: 10px 0;
+}
+
+p {
+  line-height: 1.7;
+}
+
+.small-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.subtitle {
+  color: #b9d5ea;
+  font-size: 14px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* INTRO */
+
+.intro-content {
+  position: relative;
+  min-height: 560px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.intro-moon {
+  position: absolute;
+  top: 25px;
+  font-size: 90px;
+  color: #f2dfb0;
+  text-shadow: 0 0 40px #f2dfb055;
+  animation: moonFloat 5s infinite ease-in-out;
+}
+
+.floating-star {
+  position: absolute;
+  color: var(--gold);
+  font-size: 35px;
+  text-shadow: 0 0 18px #f5d98c;
+  animation: starTwinkle 2s infinite;
+}
+
+.star-one {
+  left: 15%;
+  top: 28%;
+}
+
+.star-two {
+  right: 16%;
+  top: 25%;
+  animation-delay: .8s;
+}
+
+.star-three {
+  right: 24%;
+  bottom: 20%;
+  animation-delay: 1.2s;
+}
+
+/* REGALO */
+
+.gift-button {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift {
+  position: relative;
+  width: 155px;
+  height: 150px;
+  animation: giftFloat 2.5s infinite ease-in-out;
+  filter: drop-shadow(0 15px 12px #0008);
+}
+
+.gift-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 155px;
+  height: 103px;
+  border: 4px solid #101c35;
+  border-radius: 8px 8px 18px 18px;
+  background: linear-gradient(135deg, #78b9df, #3975aa);
+  overflow: hidden;
+}
+
+.gift-body .ribbon {
+  position: absolute;
+  height: 100%;
+  width: 28px;
+  left: 59px;
+  background: #e7f4ff;
+  border-left: 3px solid #263b57;
+  border-right: 3px solid #263b57;
+}
+
+.gift-decoration {
+  position: absolute;
+  bottom: 10px;
+  right: 13px;
+  font-size: 22px;
+  color: #f7dfa3;
+}
+
+.gift-lid {
+  position: absolute;
+  top: 38px;
+  left: -9px;
+  width: 173px;
+  height: 35px;
+  border: 4px solid #101c35;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #a9ddf1, #71b1d8);
+  z-index: 3;
+  transform-origin: 15% 100%;
+  transition: transform .85s cubic-bezier(.2,.8,.3,1);
+}
+
+.gift-lid .ribbon {
+  position: absolute;
+  width: 28px;
+  height: 100%;
+  left: 68px;
+  background: #e7f4ff;
+  border-left: 3px solid #263b57;
+  border-right: 3px solid #263b57;
+}
+
+.gift-bow {
+  position: absolute;
+  width: 80px;
+  height: 40px;
+  top: 8px;
+  left: 38px;
+  z-index: 5;
+}
+
+.gift-bow span {
+  position: absolute;
+  top: 0;
+  width: 42px;
+  height: 31px;
+  background: #dcefff;
+  border: 4px solid #263b57;
+  border-radius: 80% 20% 70% 25%;
+}
+
+.gift-bow span:first-child {
+  left: 0;
+  transform: rotate(25deg);
+}
+
+.gift-bow span:last-child {
+  right: 0;
+  transform: scaleX(-1) rotate(25deg);
+}
+
+.gift-glow {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: #73c7f51c;
+  box-shadow: 0 0 55px #77c7f555;
+  animation: glowPulse 2s infinite;
+}
+
+.gift-sparkle {
+  position: absolute;
+  color: #fff0b9;
+  font-size: 30px;
+  right: 12px;
+  top: 28px;
+  animation: starTwinkle 1.5s infinite;
+}
+
+.gift-button:hover .gift {
+  animation: giftWiggle .55s ease-in-out infinite;
+}
+
+.gift-button.opening .gift-lid {
+  transform: translate(-35px, -65px) rotate(-30deg);
+}
+
+.gift-button.opening .gift {
+  animation: giftDisappear .9s forwards;
+}
+
+.gift-button.opening .gift-glow {
+  animation: explosion .8s forwards;
+}
+
+/* PERSONAJES */
+
+.momonga-scene {
+  min-height: 245px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.momonga-image {
+  width: 220px;
+  max-height: 225px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px #8dcaf455);
+}
+
+.momonga-float {
+  animation: flying 3s infinite ease-in-out;
+}
+
+.menu-character img {
+  width: 190px;
+  height: 165px;
+  object-fit: contain;
+  margin: 0 auto;
+  animation: flying 3s infinite ease-in-out;
+}
+
+.letter-character img {
+  width: 135px;
+  height: 130px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.secret-character img {
+  width: 175px;
+  height: 170px;
+  object-fit: contain;
+  margin: 0 auto;
+  animation: flying 3s infinite ease-in-out;
+}
+
+.surprise-character img {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  animation: flying 3s infinite ease-in-out;
+}
+
+/* TARJETAS */
+
+.mini-card {
+  max-width: 480px;
+  margin: 0 auto 20px;
+  padding: 22px;
+  border: 1px solid #b5d9f1;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #eaf6ff, #b9d9f1);
+  color: var(--ink);
+  box-shadow: 0 8px 22px #0003;
+}
+
+.mini-card h1 {
+  color: #234a77;
+  font-size: 26px;
+}
+
+.mini-card p {
+  color: #4b6481;
+}
+
+.card-decoration {
+  color: #3d79a7;
+  letter-spacing: 9px;
+}
+
+/* BOTONES */
+
+button {
+  font-family: inherit;
+}
+
+.main-button,
+.secondary-button {
+  border-radius: 30px;
+  padding: 12px 25px;
+  font-weight: 900;
+  cursor: pointer;
+  margin: 9px 5px;
+  transition: .25s;
+}
+
+.main-button {
+  background: linear-gradient(120deg, #a6d9f1, #6ca9d3);
+  border: 2px solid #d8efff;
+  color: #142d4d;
+  box-shadow: 0 5px 0 #274e75;
+}
+
+.main-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 #274e75;
+}
+
+.secondary-button {
+  background: #142c4c;
+  color: #c7e3f5;
+  border: 1px solid #679cc5;
+}
+
+.secondary-button:hover {
+  background: #284a72;
+}
+
+/* MENÚ */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  max-width: 520px;
+  margin: 24px auto 5px;
+}
+
+.menu-button {
+  min-height: 125px;
+  padding: 15px 8px;
+  border: 1px solid #78b4d7;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #25466e, #172f51);
+  color: #e5f3ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: 0 5px 0 #09172c;
+  transition: .25s;
+}
+
+.menu-button:hover {
+  transform: translateY(-5px);
+  background: #345c89;
+}
+
+.menu-button span {
+  font-size: 27px;
+}
+
+.menu-button b {
+  font-size: 15px;
+}
+
+.menu-button small {
+  color: #a9c9e1;
+  font-size: 11px;
+}
+
+/* CARTAS */
+
+.letter-panel {
+  background: linear-gradient(145deg, #1d395e, #102342);
+}
+
+.letter-paper,
+.secret-paper {
+  background: var(--paper);
+  color: #354b64;
+  border: 2px solid #b8d8ec;
+  border-radius: 18px;
+  padding: 25px;
+  margin: 18px auto;
+  max-width: 540px;
+  min-height: 170px;
+  line-height: 1.8;
+  box-shadow: 0 7px 0 #08172d;
+}
+
+.paper-top {
+  font-size: 11px;
+  color: #4779a3;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.letter-paper h2 {
+  color: #315c85;
+}
+
+.letter-paper p {
+  white-space: pre-line;
+}
+
+.signature {
+  color: #4178a5;
+  font-weight: 900;
+  margin-top: 20px;
+}
+
+.secret-star {
+  font-size: 42px;
+  color: var(--gold);
+  animation: starTwinkle 2s infinite;
+}
+
+.secret-paper {
+  min-height: 100px;
+}
+
+/* SORPRESA */
+
+.surprise-box {
+  margin: 20px auto;
+  padding: 15px;
+  background: #1c365a;
+  border: 1px solid #7eafd0;
+  border-radius: 20px;
+}
+
+.surprise-note {
+  padding: 15px;
+  border-radius: 14px;
+  background: #e5f2fc;
+  color: #304d6e;
+}
+
+/* JUEGO */
+
+.game-panel {
+  overflow: visible;
+}
+
+.game-score {
+  max-width: 520px;
+  margin: 15px auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #0c1d37;
+  color: #d7ebfa;
+}
+
+.game-score b {
+  color: var(--gold);
+}
+
+#game-holder {
+  width: min(520px, 100%);
+  margin: 0 auto;
+  border: 2px solid #91c6e5;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 0 25px #69b9e533;
+}
+
+#game-holder canvas {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.game-controls {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin: 17px;
+}
+
+.arrow-button {
+  width: 65px;
+  height: 48px;
+  border: 2px solid #a5d8f2;
+  background: #254d76;
+  color: white;
+  border-radius: 13px;
+  font-size: 24px;
+  box-shadow: 0 4px 0 #08172c;
+  touch-action: none;
+}
+
+.game-status {
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+/* FINAL */
+
+.final-panel {
+  background:
+    radial-gradient(ellipse at 50% 35%, #315d8b, transparent 65%),
+    linear-gradient(145deg, #1b355c, #0b1a33);
+}
+
+.fireworks {
+  font-size: 25px;
+  letter-spacing: 8px;
+  color: var(--gold);
+  animation: starTwinkle 1.5s infinite;
+}
+
+.final-scene {
+  min-height: 240px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.final-scene > img {
+  width: 205px;
+  max-height: 220px;
+  object-fit: contain;
+  animation: flying 2.8s infinite ease-in-out;
+}
+
+.birthday-cake {
+  position: absolute;
+  bottom: 12px;
+  right: 16%;
+  width: 92px;
+}
+
+.candle {
+  font-size: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.cake-icing {
+  height: 20px;
+  background: #9fd6ee;
+  border: 2px solid #263b57;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+}
+
+.cake-base {
+  height: 43px;
+  background: #f5dcb9;
+  border: 3px solid #263b57;
+  border-radius: 7px 7px 13px 13px;
+}
+
+.final-letter {
+  background: #e9f4fc;
+  color: #304e6b;
+  padding: 22px;
+  border-radius: 20px;
+  max-width: 520px;
+  margin: 15px auto;
+  border: 2px solid #a5d0ea;
+  box-shadow: 0 7px 0 #09172c;
+}
+
+.final-letter h2 {
+  color: #315d91;
+}
+
+.final-sticker {
+  color: #416f99;
+  letter-spacing: 3px;
+  font-weight: 900;
+  font-size: 11px;
+}
+
+/* PIE */
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 15px;
+  color: #7795b4;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* ANIMACIONES */
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: .35;
+    transform: scale(.75) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(15deg);
+  }
+}
+
+@keyframes giftFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+@keyframes giftWiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg) translateY(-8px); }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    transform: scale(.8);
+    opacity: .5;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes moonFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes flying {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-13px) rotate(2deg); }
+}
+
+@keyframes pageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(17px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes giftDisappear {
+  to {
+    opacity: 0;
+    transform: scale(.5);
+  }
+}
+
+@keyframes explosion {
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes musicPulse {
+  50% { box-shadow: 0 0 25px #91d5ff; }
+}
+
+/* CELULAR */
+
+@media(max-width: 560px) {
+  .moon {
+    width: 65px;
+    height: 65px;
+    right: 5%;
+    top: 75px;
+  }
+
+  .moon:after {
+    width: 62px;
+    height: 62px;
+    left: -18px;
+    top: -8px;
+  }
+
+  .intro-content {
+    min-height: 480px;
+  }
+
+  .panel {
+    padding: 25px 16px;
+    border-radius: 22px;
+  }
+
+  .gift-button {
+    transform: scale(.85);
+  }
+
+  .menu-grid {
+    gap: 10px;
+  }
+
+  .menu-button {
+    min-height: 112px;
+  }
+
+  .birthday-cake {
+    right: 2%;
+    transform: scale(.8);
+  }
+
+  .final-scene > img {
+    width: 175px;
+  }
+
+  .letter-paper,
+  .final-letter {
+    padding: 18px;
+  }
+}

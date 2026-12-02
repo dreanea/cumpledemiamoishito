@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HappyBirthday amoi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+
+<body>
+
+  <div class="stars-background" id="starsBackground"></div>
+  <div class="moon"></div>
+
+  <header class="topbar">
+    <div class="logo">☾ Japy birday</div>
+    <button id="musicBtn" class="music-btn">♫</button>
+  </header>
+
+  <main>
+
+    <!-- PANTALLA INICIAL -->
+
+    <section id="intro" class="page active">
+      <div class="intro-content">
+
+        <div class="floating-star star-one">✦</div>
+        <div class="floating-star star-two">✧</div>
+        <div class="floating-star star-three">✦</div>
+
+        <div class="intro-moon">☾</div>
+
+        <button id="giftButton" class="gift-button" aria-label="Abrir regalo" onclick="openGift()">
+
+          <div class="gift-glow"></div>
+
+          <div class="gift">
+
+            <div class="gift-bow">
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="gift-lid">
+              <div class="ribbon"></div>
+            </div>
+
+            <div class="gift-body">
+              <div class="ribbon"></div>
+              <div class="gift-decoration">✦</div>
+            </div>
+
+          </div>
+
+          <div class="gift-sparkle">✧</div>
+        </button>
+
+      </div>
+    </section>
+
+
+    <!-- APARICIÓN DE MOMONGA -->
+
+    <section id="welcome" class="page">
+
+      <div class="panel welcome-panel">
+
+        <div class="small-label"> Dia espeshial ✦</div>
+
+        <div class="momonga-scene">
+          <img
+            class="momonga-image momonga-float"
+            src="https://r2.chiikawawallpaper.com/wallpaper/20260925/70a45533e64a6324a9348d557e3f7f2e.png"
+            alt="Momonga"
+          >
+        </div>
+
+        <div class="mini-card">
+          <div class="card-decoration">✧ ✦ ✧</div>
+          <h1>Hoy celebro el dia en que nacio mi persona favorita</h1>
+          <p>Pasalo bien en tu dia es pe shial</p>
+          <div class="card-decoration">☾ ✦ ☽</div>
+        </div>
+
+        <button class="main-button" onclick="showPage('menu')">
+          Siguele <span>✦</span>
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- MENÚ PRINCIPAL -->
+
+    <section id="menu" class="page">
+
+      <div class="panel">
+
+        <div class="small-label">A mi amoicito cumpleañero</div>
+
+        <h1>mwa ✦</h1>
+
+        <p class="subtitle">muuuchos besitos</p>
+
+        <div class="menu-character">
+          <img
+            src="https://r2.chiikawawallpaper.com/wallpaper/20260925/385be6e1ad7cc4b79eeae3a050caaacf.png"
+            alt="Momonga volando"
+          >
+        </div>
+
+        <div class="menu-grid">
+
+          <button class="menu-button" onclick="showPage('letter')">
+            <span>💌</span>
+            <b>Cartita</b>
+            <small>Es corta ve</small>
+          </button>
+
+          <button class="menu-button" onclick="showPage('game')">
+            <span>⭐</span>
+            <b>Minijuego</b>
+            <small>Esta facil hacelo :p</small>
+          </button>
+
+          <button class="menu-button" onclick="showPage('secret')">
+            <span>🌙</span>
+            <b>Mensajes mini</b>
+            <small>suuper minis</small>
+          </button>
+
+          <button class="menu-button" onclick="showPage('surprise')">
+            <span>🎁</span>
+            <b>Otra sorpresa</b>
+            <small>Es otra cartita</small>
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CARTA -->
+
+    <section id="letter" class="page">
+
+      <div class="panel letter-panel">
+
+        <div class="small-label">Una cartita para tu</div>
+
+        <div class="letter-character">
+          <img
+            src="https://ws-blau.com/ex/cikw_bp2/assets/images/card-list/modal-open-07.png"
+            alt="Momonga"
+          >
+        </div>
+
+        <div class="letter-paper">
+
+          <div class="paper-top">✦ muak ✦</div>
+
+          <h2>Celebrando tu vida y lo afortundada de tenerte en la mia</h2>
+
+          <p>Deseo seguir acompañandote en todos los momentos de tu vida</p>
+
+          <p>Es tu dia disfrutalo mucho pofis</p>
+
+          <div class="signature">Que me bese el cumpleañero 🗣️ ♡</div>
+
+        </div>
+
+        <button class="secondary-button" onclick="showPage('menu')">
+          Volver
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- MENSAJE SECRETO -->
+
+    <section id="secret" class="page">
+
+      <div class="panel">
+
+        <div class="small-label">mini</div>
+
+        <div class="secret-star">✧</div>
+
+        <div class="secret-character">
+          <img
+            src="https://r2.chiikawa-wallpaper.com/wallpaper/20260929/07ead5eac59f3e23d7ffdb497e2b2a7e.png"
+            alt="Momonga con paraguas"
+          >
+        </div>
+
+        <h1> mwa </h1>
+
+        <div class="secret-paper">
+          <p id="secretText">Realmente significaas mucho para mi, te pienso todos los dias inclusive cuando ando super ocupada , enojada o triste el hecho de que estes conmigo me emociona, siento que mi vida ha mejorado considerablemente con tenerte en ella, no necesito tener dias perfectos con tal que tu estes conmigo , eres lo primero que pienso al despertar y lo ultimo que pienso al dormir inclusive en mis sueños te apareces, alegras mis dias con solo estar, <mwaaa></mwaaa>í</p>
+        </div>
+
+        <button class="secondary-button" onclick="showPage('menu')">
+          Volver al menú
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- OTRA SORPRESA -->
+
+    <section id="surprise" class="page">
+
+      <div class="panel">
+
+        <div class="small-label">regalito siuu</div>
+
+        <div class="surprise-box">
+          <div class="surprise-character">
+            <img
+              src="https://r2.chiikawawallpaper.com/wallpaper/20260925/70a45533e64a6324a9348d557e3f7f2e.png"
+              alt="Momonga"
+            >
+          </div>
+
+          <div class="surprise-note">
+            <h2>Por final, feliz cumpleaños amorcito, que todos tus dias esten llenos de gloria, eres mi bendicion mas bonita, tu vida merece ser celebrada con todo el amor del mundo mwaa</h2>
+            <p>Por siempre tuya Andrea, obvio tu amoi</p>
+          </div>
+        </div>
+
+        <button class="main-button" onclick="showPage('menu')">
+          Volver
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- MINIJUEGO -->
+
+    <section id="game" class="page">
+
+      <div class="panel game-panel">
+
+        <div class="small-label">STAR ADVENTURE</div>
+
+        <h1>Atrapa las estrellitas</h1>
+
+        <p class="subtitle">
+          Te podes mover con las flechas o nomas moviendo lo con el raton
+        </p>
+
+        <div class="game-score">
+          <span>⭐ Estrellas:</span>
+          <b id="score">0 / 15</b>
+        </div>
+
+        <div id="game-holder"></div>
+
+        <div class="game-controls">
+          <button id="leftBtn" class="arrow-button">←</button>
+          <button id="rightBtn" class="arrow-button">→</button>
+        </div>
+
+        <p id="gameStatus" class="game-status">
+          ¡Agarralas todas!
+        </p>
+
+        <button class="secondary-button" onclick="resetGame()">
+          Volver a jugar
+        </button>
+
+        <button class="secondary-button" onclick="showPage('menu')">
+          Volver
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- FINAL DE CUMPLEAÑOS -->
+
+    <section id="final" class="page">
+
+      <div class="panel final-panel">
+
+        <div class="small-label">HAPPY BIRTHDAY!</div>
+
+        <div class="fireworks">✦　✧　✦　✧　✦</div>
+
+        <div class="final-scene">
+
+          <img
+            src="https://r2.chiikawawallpaper.com/wallpaper/20260925/385be6e1ad7cc4b79eeae3a050caaacf.png"
+            alt="Momonga celebrando"
+          >
+
+          <div class="birthday-cake">
+            <div class="candle">🕯️</div>
+            <div class="cake-icing"></div>
+            <div class="cake-base"></div>
+          </div>
+
+        </div>
+
+        <h1>¡Feliz cumpleaños!</h1>
+
+        <p class="subtitle">muak</p>
+
+        <div class="final-letter">
+
+          <div class="final-sticker">✦ PARA TI ✦</div>
+
+          <h2>Que en toda tu vida tengas exitos, gracias por ser alguien en que puedo confiar plenamente y quien me saca una sonrisa siempre en los dias mas oscuros</h2>
+
+          <p>Me siento muy afortunada de poder llamarte mi novio espero que te diviertas hoy y gozes de todo el amor que te mereces</p>
+
+          <p>Gracias por existir y ser la persona que llego a darle brillo a mi vida y tambien ha dejado tantos momentos bonitos impregnados en mi corazon mwak</p>
+
+          <div class="signature">Te quiero mucho amoishito chulo guapo ♡</div>
+
+        </div>
+
+        <button class="main-button" onclick="showPage('menu')">
+          Volver
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- CANCIÓN DE CUMPLEAÑOS -->
+
+  <audio id="birthdayAudio" loop preload="auto">
+    <source src="https://files.catbox.moe/lduvgc.mp3" type="audio/mpeg">
+  </audio>
+
+  <footer>
+    Hecho con amoi ✦ Para mi amoi ☾
+  </footer>
+
+  <script src="sketch.js"></script>
+
+</body>
+</html>
